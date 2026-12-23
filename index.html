@@ -613,19 +613,37 @@
         scroll-behavior: auto;
       }
     }
+    .project-image img { max-width: 640px; margin-inline: auto; }
+    h2, h3 { word-break: auto-phrase; text-wrap: balance; }
+    .nowrap { display: inline-block; }
+    .top-nav { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 0.82rem; }
+    .top-nav a { text-decoration: none; }
+    .decision-label, .status { font-size: 0.75rem; }
+    .detail dd, .decision, .work-card p, .work-card li { font-size: 0.95rem; }
+    .detail-grid .detail:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    @media (max-width: 520px) {
+      .detail-grid .detail:last-child:nth-child(odd) { grid-column: auto; }
+      .masthead { flex-direction: column; align-items: flex-start; gap: 8px; }
+    }
   </style>
 </head>
 <body>
   <header class="wrap masthead">
     <a class="wordmark" href="#top">平井 良太 / PORTFOLIO</a>
-    <a class="top-link" href="https://github.com/hirarara74" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    <nav class="top-nav" aria-label="目次">
+      <a href="#momotalk">MomoTalk AI</a>
+      <a href="#projects">個人開発</a>
+      <a href="#work">実務</a>
+      <a href="#leadership">美術部</a>
+      <a href="https://github.com/hirarara74" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </nav>
   </header>
 
   <main id="top">
     <section class="wrap hero" aria-labelledby="intro-title">
       <div>
         <p class="eyebrow">Portfolio / 2026</p>
-        <h1 id="intro-title">平井 良太<span>大東文化大学 経営学部 経営学科 3年（2028年3月卒業予定）<br>美術部 幹事長 / 株式会社TOKIUM エンジニア長期インターン</span></h1>
+        <h1 id="intro-title">平井 良太<span>大東文化大学 経営学部 経営学科 3年<span class="nowrap" style="display:inline-block;margin:0">（2028年3月卒業予定）</span><br>美術部 幹事長 / 株式会社TOKIUM エンジニア長期インターン</span></h1>
         <p class="lead"><strong>人を動かすコンテンツを作りたい。</strong>そのために、何を作るかを決め、AIに実装させ、実際の画面と数字で確かめて直すところまでを自分の仕事にしています。</p>
         <a class="github-link" href="mailto:himm294ilo@gmail.com">連絡先: himm294ilo@gmail.com</a>
       </div>
@@ -684,10 +702,6 @@
                 <dt>土台</dt>
                 <dd>オープンソースの U1805/momotalk（会話画面の編集ツール）を発展させました。</dd>
               </div>
-              <div class="detail">
-                <dt>担当</dt>
-                <dd>自分は要件、品質の基準、不具合の指摘、公開の判断。実装と検証の大半はAIエージェント。</dd>
-              </div>
             </dl>
 
             <h3 class="subsection-title">判断したことと直したこと</h3>
@@ -745,12 +759,14 @@
           </article>
 
           <article class="work-card">
+            <p class="meta">非公開</p>
             <h3>ローカルLLMのブラウザ操作エージェント</h3>
             <p>手元のPC（GPUはRTX 3070・8GB）だけで動く、費用のかからないエージェントです。金銭・ログイン・送信・削除は禁止し、許可したサイトにだけ通信できる安全層を入れました。</p>
             <p>偽サイトの10課題で成功9件、禁止操作の違反0件でした（2026-11-22）。</p>
           </article>
 
           <article class="work-card wide-card">
+            <p class="meta">公開中</p>
             <h3>爆買いシミュレーター</h3>
             <p>請求も配送も起きない架空の通販とデリバリーで、「買う楽しさ」だけを味わえるWebアプリです。カード番号の入力欄を持たず、データはブラウザの中だけに保存します。</p>
             <img class="bakugai-image" src="assets/bakugai.png" alt="爆買いシミュレーターのトップ画面" loading="lazy">
